@@ -1,59 +1,47 @@
-# Pec4TallerGeografia
+# PEC4. [Nombre del taller]
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.1.
+<!-- Guardad el fichero como README.md junto a package.json. Sustituid los textos entre corchetes por vuestra información. -->
 
-## Development server
+## Aplicación publicada
 
-To start a local development server, run:
+- **URL de la PWA** — [Enlace HTTPS a la aplicación publicada]
+- **Tema del taller** — [Qué recursos se pueden consultar]
+- **API pública** — [Nombre y URL de la API]
 
-```bash
-ng serve
+## Entorno
+
+- **Node.js** — [Versión]
+- **Angular** — [Versión]
+
+## Cómo ejecutar el proyecto
+
+<!-- Indicad los comandos que habéis probado desde la carpeta que contiene package.json. -->
+
+| Paso                               | Comando     |
+| ---------------------------------- | ----------- |
+| Instalar las dependencias          | `[Comando]` |
+| Arrancar la aplicación en local    | `[Comando]` |
+| Compilar para producción           | `[Comando]` |
+| Ejecutar las pruebas con cobertura | `[Comando]` |
+
+## Resultado de las pruebas
+
+<!-- Pegad el resumen real de la terminal entre las dos líneas de tres acentos graves. Si falta algún recuento en la salida, añadidlo debajo. No hace falta una captura. -->
+
+```text
+[Resumen con las pruebas ejecutadas, superadas y fallidas, y los porcentajes de cobertura obtenidos]
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Funcionamiento sin conexión
 
-## Code scaffolding
+| Recurso                   | Qué se guarda en caché y por qué |
+| ------------------------- | -------------------------------- |
+| Archivos de la aplicación | [Estrategia y motivo]            |
+| Fichero notas_pec4.csv    | [Estrategia y motivo]            |
+| Respuestas de la API      | [Estrategia y motivo]            |
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+**Ficha utilizada para la prueba** — [Nombre e ID del recurso]
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+1. Con conexión, [indicad cómo llegar a la ficha y qué secciones visitar para preparar la prueba].
+2. Sin conexión, [indicad qué página recargar y qué recorrido repetir].
+3. [Describid qué datos se pudieron consultar y si encontrasteis alguna limitación].
