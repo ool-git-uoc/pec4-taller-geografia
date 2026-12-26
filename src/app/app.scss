@@ -1,0 +1,55 @@
+/**
+ * Distribución del menú.
+ */
+mat-toolbar {
+  display: flex;
+  gap: 24px;
+}
+
+/**
+ * Título de la aplicación.
+ */
+.titulo {
+  font-weight: 600;
+}
+
+/**
+ * Navegación.
+ */
+nav {
+  display: flex;
+  gap: 8px;
+}
+
+/**
+ * Enlace correspondiente a la ruta activa.
+ */
+.activo {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/**
+ * Contenido de las páginas.
+ */
+.contenido-principal {
+  padding: 24px;
+}
+
+/**
+ * Adaptación a pantallas pequeñas.
+ */
+@media (max-width: 600px) {
+  mat-toolbar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+
+  nav {
+    flex-wrap: wrap;
+  }
+
+  .contenido-principal {
+    padding: 12px;
+  }
+}

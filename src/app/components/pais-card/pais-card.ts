@@ -10,6 +10,11 @@ import { Pais } from '../../models/pais.model';
   imports: [MatCardModule],
   templateUrl: './pais-card.html',
   styleUrl: './pais-card.scss',
+  /**
+   * OnPush evita comprobaciones innecesarias
+   * y permite actualizar el componente cuando
+   * cambian sus entradas.
+   */
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PaisCard {

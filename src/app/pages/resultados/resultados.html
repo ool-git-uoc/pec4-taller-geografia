@@ -1,0 +1,233 @@
+<!--
+  Página de resultados académicos.
+
+  Mostramos las calificaciones del taller
+  utilizando Angular CDK Virtual Scrolling.
+-->
+<section class="resultados">
+  <!-- ================================================= -->
+  <!-- TÍTULO DE LA PÁGINA                               -->
+  <!-- ================================================= -->
+
+  <h1>Resultados del taller</h1>
+
+  <!-- ================================================= -->
+  <!-- ESTADO: CARGANDO                                  -->
+  <!-- ================================================= -->
+
+  @if (cargando()) {
+    <!--
+      Mientras se recupera el fichero CSV,
+      mostramos un spinner de Angular Material.
+    -->
+    <div class="estado-carga" role="status">
+      <mat-spinner diameter="48" aria-label="Cargando resultados"> </mat-spinner>
+
+      <p>Cargando resultados...</p>
+    </div>
+
+    <!-- ================================================= -->
+    <!-- ESTADO: ERROR                                     -->
+    <!-- ================================================= -->
+  } @else if (error()) {
+    <!--
+      Si falla la lectura o transformación del CSV,
+      mostramos un mensaje de error.
+    -->
+    <div class="estado-error" role="alert">
+      <p>
+        {{ error() }}
+      </p>
+
+      <!--
+        Permite repetir la carga de las notas.
+      -->
+      <button mat-raised-button type="button" (click)="cargarNotas()">Reintentar</button>
+    </div>
+
+    <!-- ================================================= -->
+    <!-- ESTADO: LISTA VACÍA                               -->
+    <!-- ================================================= -->
+  } @else if (notas().length === 0) {
+    <!--
+      Este mensaje solo aparece cuando:
+      
+      1. Ha terminado la carga.
+      2. No existe ningún error.
+      3. El CSV no contiene calificaciones.
+    -->
+    <p class="estado-vacio">No hay resultados disponibles.</p>
+
+    <!-- ================================================= -->
+    <!-- ESTADO: RESULTADOS DISPONIBLES                    -->
+    <!-- ================================================= -->
+  } @else {
+    <!--
+      Tarjeta de Angular Material que contiene
+      el listado de calificaciones.
+    -->
+    <mat-card class="tarjeta-resultados" appearance="outlined">
+      <mat-card-content>
+        <!-- =========================================== -->
+        <!-- TOTAL DE ESTUDIANTES                        -->
+        <!-- =========================================== -->
+
+        <p class="total-estudiantes">
+          Total de estudiantes:
+
+          <strong>
+            {{ notas().length }}
+          </strong>
+        </p>
+
+        <!-- =========================================== -->
+        <!-- CABECERA DEL LISTADO                        -->
+        <!-- =========================================== -->
+
+        <!--
+          La cabecera permanece fuera del viewport.
+
+          De esta forma, sigue visible mientras
+          desplazamos las filas.
+        -->
+        <div class="fila cabecera">
+          <!-- Identificador del estudiante -->
+          <span> ID_Alumno </span>
+
+          <!-- Grupo -->
+          <span> Grupo </span>
+
+          <!-- Calificación -->
+          <span> Nota_Final </span>
+
+          <!-- Número de faltas -->
+          <span> Faltas_Asistencia </span>
+
+          <!-- Resultado calculado -->
+          <span> Resultado </span>
+        </div>
+
+        <!-- =========================================== -->
+        <!-- VIEWPORT DE DESPLAZAMIENTO VIRTUAL         -->
+        <!-- =========================================== -->
+
+        <!--
+          Angular CDK Virtual Scrolling.
+
+          Este componente controla qué filas
+          se crean realmente en el DOM.
+
+          Aunque tenemos 1.000 estudiantes,
+          no se representan simultáneamente
+          las 1.000 filas.
+
+          itemSize:
+            Altura de cada fila en píxeles.
+
+          minBufferPx:
+            Tamaño mínimo del margen de filas
+            adicionales fuera del área visible.
+
+          maxBufferPx:
+            Tamaño máximo del margen que CDK
+            intenta mantener renderizado.
+        -->
+        <cdk-virtual-scroll-viewport
+          class="viewport"
+          [itemSize]="alturaFila"
+          [minBufferPx]="alturaFila * 5"
+          [maxBufferPx]="alturaFila * 10"
+        >
+          <!-- ========================================= -->
+          <!-- FILAS VIRTUALES                           -->
+          <!-- ========================================= -->
+
+          <!--
+            *cdkVirtualFor funciona de forma similar
+            a *ngFor, pero está optimizado para
+            listas con muchos elementos.
+
+            Recorre todas las notas disponibles,
+            aunque solo genera las filas necesarias
+            en el DOM.
+
+            trackByAlumno:
+              Identifica cada fila por idAlumno.
+          -->
+          <div class="fila fila-datos" *cdkVirtualFor="let nota of notas(); trackBy: trackByAlumno">
+            <!-- ======================================= -->
+            <!-- ID DEL ESTUDIANTE                       -->
+            <!-- ======================================= -->
+
+            <span class="columna-id">
+              {{ nota.idAlumno }}
+            </span>
+
+            <!-- ======================================= -->
+            <!-- GRUPO                                   -->
+            <!-- ======================================= -->
+
+            <span class="columna-grupo">
+              {{ nota.grupo }}
+            </span>
+
+            <!-- ======================================= -->
+            <!-- NOTA FINAL                              -->
+            <!-- ======================================= -->
+
+            <!--
+              Mostramos la nota con dos decimales.
+
+              IMPORTANTE:
+
+              El formato visual no modifica
+              el valor numérico original.
+
+              El pipe ResultadoPipe recibe siempre
+              la nota sin redondear.
+            -->
+            <span class="columna-nota">
+              {{ nota.notaFinal | number: '1.2-2' : 'es' }}
+            </span>
+
+            <!-- ======================================= -->
+            <!-- FALTAS DE ASISTENCIA                    -->
+            <!-- ======================================= -->
+
+            <span class="columna-faltas">
+              {{ nota.faltasAsistencia }}
+            </span>
+
+            <!-- ======================================= -->
+            <!-- RESULTADO ACADÉMICO                     -->
+            <!-- ======================================= -->
+
+            <!--
+              Aplicamos dos clases CSS:
+
+              aprobado:
+                Cuando la nota es >= 5.
+
+              suspenso:
+                Cuando la nota es < 5.
+
+              El pipe resultado transforma:
+
+              4.99 -> Suspenso
+              5.00 -> Aprobado
+
+              La comparación se realiza sin redondear.
+            -->
+            <span
+              class="columna-resultado"
+              [class.aprobado]="nota.notaFinal >= 5"
+              [class.suspenso]="nota.notaFinal < 5"
+            >
+              {{ nota.notaFinal | resultado }}
+            </span>
+          </div>
+        </cdk-virtual-scroll-viewport>
+      </mat-card-content>
+    </mat-card>
+  }
+</section>

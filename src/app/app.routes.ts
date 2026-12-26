@@ -49,6 +49,25 @@ export const routes: Routes = [
   },
 
   /**
+   * Resultados académicos.
+   */
+  {
+    path: 'resultados',
+    loadComponent: () => import('./pages/resultados/resultados').then((m) => m.Resultados),
+  },
+
+  /**
+   * Estadísticas.
+   *
+   * Implementaremos su contenido completo
+   * en el ejercicio 3.
+   */
+  {
+    path: 'estadisticas',
+    loadComponent: () => import('./pages/estadisticas/estadisticas').then((m) => m.Estadisticas),
+  },
+
+  /**
    * Ruta comodín.
    *
    * Si la URL no coincide con ninguna ruta,

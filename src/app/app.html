@@ -1,1 +1,25 @@
-<router-outlet />
+<!-- Menú común de la aplicación -->
+<mat-toolbar color="primary">
+  <span class="titulo">
+    {{ titulo }}
+  </span>
+
+  <nav aria-label="Navegación principal">
+    <!-- Catálogo -->
+    <a mat-button routerLink="/catalogo" routerLinkActive="activo"> Catálogo </a>
+
+    <!-- Resultados -->
+    <a mat-button routerLink="/resultados" routerLinkActive="activo"> Resultados </a>
+
+    <!-- Estadísticas -->
+    <a mat-button routerLink="/estadisticas" routerLinkActive="activo"> Estadísticas </a>
+  </nav>
+</mat-toolbar>
+
+<!--
+  Angular muestra aquí el componente
+  correspondiente a la ruta activa.
+-->
+<main class="contenido-principal">
+  <router-outlet />
+</main>
