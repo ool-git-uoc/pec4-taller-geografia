@@ -1,0 +1,32 @@
+<mat-card
+  class="pais-card"
+  appearance="outlined"
+  tabindex="0"
+  role="button"
+  [attr.aria-label]="'Ver detalles de ' + pais().nombre"
+  (click)="seleccionarPais()"
+  (keydown.enter)="seleccionarPais()"
+  (keydown.space)="$event.preventDefault(); seleccionarPais()"
+>
+  <mat-card-header>
+    <mat-card-title>
+      {{ pais().nombre }}
+    </mat-card-title>
+
+    <mat-card-subtitle>
+      {{ pais().region }}
+    </mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <p>
+      <strong>Capital:</strong>
+      {{ pais().capital }}
+    </p>
+
+    <p>
+      <strong>Código:</strong>
+      {{ pais().id }}
+    </p>
+  </mat-card-content>
+</mat-card>

@@ -1,0 +1,127 @@
+<!--
+  Contenedor principal de la tabla.
+
+  Permite desplazamiento horizontal cuando la pantalla
+  es demasiado pequeña para mostrar todas las columnas.
+-->
+<div class="tabla-contenedor">
+  <!--
+    Tabla de Angular Material.
+
+    mat-table:
+      Activa el comportamiento de tabla Material.
+
+    [dataSource]="paises()":
+      Obtiene la colección recibida mediante input().
+  -->
+  <table mat-table [dataSource]="paises()" class="mat-elevation-z2 tabla-paises">
+    <!-- ====================================== -->
+    <!-- COLUMNA: IDENTIFICADOR                 -->
+    <!-- ====================================== -->
+
+    <!--
+      matColumnDef identifica la columna.
+
+      mat-header-cell define la cabecera.
+
+      mat-cell define cómo se representa cada valor.
+    -->
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef>ID</th>
+
+      <td mat-cell *matCellDef="let pais">
+        {{ pais.id }}
+      </td>
+    </ng-container>
+
+    <!-- ====================================== -->
+    <!-- COLUMNA: NOMBRE DEL PAÍS               -->
+    <!-- ====================================== -->
+
+    <ng-container matColumnDef="nombre">
+      <th mat-header-cell *matHeaderCellDef>País</th>
+
+      <td mat-cell *matCellDef="let pais">
+        {{ pais.nombre }}
+      </td>
+    </ng-container>
+
+    <!-- ====================================== -->
+    <!-- COLUMNA: CAPITAL                       -->
+    <!-- ====================================== -->
+
+    <ng-container matColumnDef="capital">
+      <th mat-header-cell *matHeaderCellDef>Capital</th>
+
+      <td mat-cell *matCellDef="let pais">
+        {{ pais.capital }}
+      </td>
+    </ng-container>
+
+    <!-- ====================================== -->
+    <!-- COLUMNA: REGIÓN                        -->
+    <!-- ====================================== -->
+
+    <ng-container matColumnDef="region">
+      <th mat-header-cell *matHeaderCellDef>Región</th>
+
+      <td mat-cell *matCellDef="let pais">
+        {{ pais.region }}
+      </td>
+    </ng-container>
+
+    <!-- ====================================== -->
+    <!-- COLUMNA: ACCIÓN                        -->
+    <!-- ====================================== -->
+
+    <!--
+      Indicador visual que informa de que la fila
+      permite acceder a la ficha del país.
+    -->
+    <ng-container matColumnDef="accion">
+      <th mat-header-cell *matHeaderCellDef></th>
+
+      <td mat-cell *matCellDef="let pais">
+        <span aria-hidden="true"> › </span>
+      </td>
+    </ng-container>
+
+    <!-- ====================================== -->
+    <!-- CABECERA DE LA TABLA                   -->
+    <!-- ====================================== -->
+
+    <!--
+      Genera la fila de cabecera utilizando las
+      columnas definidas en el array columnas.
+    -->
+    <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+
+    <!-- ====================================== -->
+    <!-- FILAS DE DATOS                         -->
+    <!-- ====================================== -->
+
+    <!--
+      Angular Material genera una fila por país.
+
+      Al pulsar una fila:
+        seleccionarPais(pais.id)
+
+      El método emite el ID al componente Catalogo.
+
+      tabindex="0" permite seleccionar la fila
+      mediante el teclado.
+
+      También gestionamos las teclas Enter y Espacio.
+    -->
+    <tr
+      mat-row
+      *matRowDef="let pais; columns: columnas"
+      class="fila-pais"
+      tabindex="0"
+      [attr.aria-label]="'Ver detalles de ' + pais.nombre"
+      (click)="seleccionarPais(pais.id)"
+      (keydown.enter)="seleccionarPais(pais.id)"
+      (keydown.space)="$event.preventDefault(); seleccionarPais(pais.id)"
+    ></tr>
+  </table>
+</div>

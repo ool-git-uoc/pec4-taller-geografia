@@ -1,0 +1,132 @@
+/**
+ * Contenedor principal.
+ *
+ * Centramos la ficha y limitamos su ancho
+ * para facilitar la lectura.
+ */
+.pais-detalle {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/**
+ * Tarjeta principal del país.
+ */
+.ficha-pais {
+  padding: 16px;
+
+  animation: aparecer 0.4s ease-out;
+}
+
+/**
+ * Cabecera de la tarjeta.
+ */
+mat-card-header {
+  margin-bottom: 16px;
+}
+
+/**
+ * Botones de acción.
+ */
+mat-card-actions {
+  padding: 16px;
+}
+
+/**
+ * Contenido principal.
+ */
+mat-card-content {
+  padding-top: 16px;
+}
+
+/**
+ * Contenedor de los datos adicionales.
+ */
+.datos-pais {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 16px 0;
+}
+
+/**
+ * Cada dato se muestra con su etiqueta
+ * y su valor.
+ */
+.dato {
+  display: flex;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+/**
+ * Etiquetas de los datos.
+ */
+.etiqueta {
+  font-weight: 600;
+  color: #555;
+}
+
+/**
+ * Estado de carga.
+ */
+.estado-carga {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 250px;
+  gap: 20px;
+}
+
+/**
+ * Estado de error.
+ */
+.estado-error {
+  padding: 24px;
+  text-align: center;
+
+  color: #b71c1c;
+  background-color: #ffebee;
+  border-radius: 8px;
+
+  button {
+    margin-top: 12px;
+  }
+}
+
+/**
+ * Animación sencilla al mostrar la ficha.
+ */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/**
+ * Adaptación a pantallas pequeñas.
+ */
+@media (max-width: 600px) {
+  .pais-detalle {
+    padding: 16px;
+  }
+
+  .dato {
+    flex-direction: column;
+    gap: 4px;
+  }
+}

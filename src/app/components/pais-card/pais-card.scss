@@ -1,0 +1,28 @@
+.pais-card {
+  height: 100%;
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    border-color: #00838f;
+  }
+
+  &:focus-visible {
+    outline: 3px solid #00838f;
+    outline-offset: 3px;
+  }
+
+  mat-card-content {
+    padding-top: 16px;
+  }
+
+  p {
+    margin: 8px 0;
+  }
+}

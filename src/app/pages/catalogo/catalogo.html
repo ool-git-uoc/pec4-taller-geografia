@@ -1,0 +1,148 @@
+<!--
+  Contenedor principal del catálogo.
+-->
+<section class="catalogo">
+  <!-- ====================================== -->
+  <!-- CABECERA                              -->
+  <!-- ====================================== -->
+
+  <header class="catalogo-header">
+    <div>
+      <h1>Países del taller</h1>
+
+      <p>Explora los países y consulta su información geográfica.</p>
+    </div>
+
+    <!--
+      Mostramos el botón de cambio de vista únicamente
+      cuando:
+
+      1. No estamos cargando.
+      2. No existe ningún error.
+      3. Tenemos países disponibles.
+    -->
+    @if (!cargando() && !error() && paises().length > 0) {
+      <button mat-stroked-button type="button" (click)="cambiarVista()">
+        <!--
+          El texto depende de la vista actual.
+        -->
+        @if (vistaTabla()) {
+          Ver como tarjetas
+        } @else {
+          Ver como tabla
+        }
+      </button>
+    }
+  </header>
+
+  <!-- ====================================== -->
+  <!-- ESTADO: CARGANDO                      -->
+  <!-- ====================================== -->
+
+  <!--
+    Mientras esperamos la respuesta HTTP,
+    mostramos el spinner de Angular Material.
+  -->
+  @if (cargando()) {
+    <div class="estado-carga" role="status">
+      <mat-spinner diameter="48" aria-label="Cargando países"> </mat-spinner>
+
+      <p>Cargando países...</p>
+    </div>
+
+    <!-- ====================================== -->
+    <!-- ESTADO: ERROR                         -->
+    <!-- ====================================== -->
+  } @else if (error()) {
+    <!--
+      Si falla la API, mostramos el mensaje de error.
+
+      El botón Reintentar vuelve a ejecutar
+      cargarPaises().
+    -->
+    <div class="estado-error" role="alert">
+      <p>{{ error() }}</p>
+
+      <button mat-raised-button type="button" (click)="cargarPaises()">Reintentar</button>
+    </div>
+
+    <!-- ====================================== -->
+    <!-- ESTADO: DATOS DISPONIBLES             -->
+    <!-- ====================================== -->
+  } @else {
+    <!--
+      Solo mostramos una vista cada vez.
+
+      vistaTabla() === true:
+        Mostramos PaisTable.
+
+      vistaTabla() === false:
+        Mostramos las tarjetas.
+    -->
+
+    @if (vistaTabla()) {
+      <!-- ================================== -->
+      <!-- VISTA TABLA                       -->
+      <!-- ================================== -->
+
+      @if (paises().length > 0) {
+        <div class="vista-contenido">
+          <!--
+            Enviamos la colección completa mediante
+            el input [paises].
+
+            El evento seleccionar devuelve el ID
+            del país seleccionado.
+
+            Catalogo recibe ese ID mediante $event
+            y ejecuta abrirDetalle().
+          -->
+          <app-pais-table [paises]="paises()" (seleccionar)="abrirDetalle($event)">
+          </app-pais-table>
+        </div>
+      } @else {
+        <!--
+          Estado vacío de la tabla.
+
+          Se muestra únicamente cuando la petición
+          ha terminado sin errores.
+        -->
+        <p class="estado-vacio">No hay países disponibles.</p>
+      }
+    } @else {
+      <!-- ================================== -->
+      <!-- VISTA TARJETAS                    -->
+      <!-- ================================== -->
+
+      <div class="paises-grid vista-contenido">
+        <!--
+          @for recorre los países.
+
+          track pais.id permite a Angular identificar
+          cada recurso mediante su código ISO3.
+
+          Esto facilita reutilizar los elementos del DOM
+          cuando se actualiza la colección.
+        -->
+        @for (pais of paises(); track pais.id) {
+          <!--
+            Cada tarjeta recibe un único país.
+
+            El evento seleccionar comunica el ID
+            al componente Catalogo.
+          -->
+          <app-pais-card [pais]="pais" (seleccionar)="abrirDetalle($event)"> </app-pais-card>
+        } @empty {
+          <!--
+            @empty se ejecuta cuando el array está vacío.
+
+            Como estamos dentro del último @else,
+            sabemos que la carga ha terminado
+            y no existe ningún error.
+          -->
+          <p class="estado-vacio">No hay países disponibles.</p>
+        }
+      </div>
+    }
+  }
+</section>

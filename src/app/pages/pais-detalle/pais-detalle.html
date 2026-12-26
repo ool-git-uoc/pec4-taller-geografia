@@ -1,0 +1,177 @@
+<!--
+  Contenedor principal de la ficha.
+-->
+<section class="pais-detalle">
+  <!-- ====================================== -->
+  <!-- ESTADO: CARGANDO                      -->
+  <!-- ====================================== -->
+
+  @if (cargando()) {
+    <!--
+      Mientras esperamos la respuesta HTTP,
+      mostramos un spinner de Angular Material.
+    -->
+    <div class="estado-carga" role="status">
+      <mat-spinner diameter="48" aria-label="Cargando información del país"> </mat-spinner>
+
+      <p>Cargando información del país...</p>
+    </div>
+
+    <!-- ====================================== -->
+    <!-- ESTADO: ERROR                         -->
+    <!-- ====================================== -->
+  } @else if (error()) {
+    <!--
+      Si no existe el país o falla la petición,
+      mostramos el mensaje correspondiente.
+    -->
+    <div class="estado-error" role="alert">
+      <p>{{ error() }}</p>
+
+      <!--
+        Permitimos regresar al catálogo
+        aunque no se haya recuperado el país.
+      -->
+      <button mat-raised-button type="button" (click)="volverCatalogo()">Volver al catálogo</button>
+    </div>
+
+    <!-- ====================================== -->
+    <!-- ESTADO: PAÍS RECUPERADO               -->
+    <!-- ====================================== -->
+  } @else if (pais(); as paisActual) {
+    <!--
+      Tarjeta principal del país.
+    -->
+    <mat-card class="ficha-pais" appearance="outlined">
+      <!-- ================================== -->
+      <!-- CABECERA DE LA FICHA               -->
+      <!-- ================================== -->
+
+      <mat-card-header>
+        <!--
+          Mostramos el nombre del país.
+        -->
+        <mat-card-title>
+          {{ paisActual.nombre }}
+        </mat-card-title>
+
+        <!--
+          Código ISO3 del país.
+        -->
+        <mat-card-subtitle> Código: {{ paisActual.id }} </mat-card-subtitle>
+      </mat-card-header>
+
+      <!-- ================================== -->
+      <!-- ACCIONES                          -->
+      <!-- ================================== -->
+
+      <mat-card-actions>
+        <!--
+          Regresa al listado principal.
+        -->
+        <button mat-stroked-button type="button" (click)="volverCatalogo()">
+          Volver al catálogo
+        </button>
+      </mat-card-actions>
+
+      <!-- ================================== -->
+      <!-- CONTENIDO DE LA FICHA              -->
+      <!-- ================================== -->
+
+      <mat-card-content>
+        <!--
+          Panel desplegable de Angular Material.
+
+          Inicialmente está cerrado porque
+          mostrarDetalles() vale false.
+
+          [expanded] sincroniza el estado del panel
+          con el signal mostrarDetalles.
+        -->
+        <mat-expansion-panel
+          [expanded]="mostrarDetalles()"
+          (opened)="mostrarDetalles.set(true)"
+          (closed)="mostrarDetalles.set(false)"
+        >
+          <!--
+            Cabecera del panel.
+
+            Angular Material permite abrirlo o cerrarlo
+            haciendo clic sobre esta cabecera.
+          -->
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              @if (mostrarDetalles()) {
+                Ocultar detalles
+              } @else {
+                Mostrar detalles
+              }
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <!-- ================================== -->
+          <!-- DATOS ADICIONALES DEL PAÍS         -->
+          <!-- ================================== -->
+
+          <div class="datos-pais">
+            <!-- Capital -->
+            <div class="dato">
+              <span class="etiqueta">Capital</span>
+              <span>{{ paisActual.capital }}</span>
+            </div>
+
+            <!-- Región -->
+            <div class="dato">
+              <span class="etiqueta">Región</span>
+              <span>{{ paisActual.region }}</span>
+            </div>
+
+            <!-- Subregión -->
+            <div class="dato">
+              <span class="etiqueta">Subregión</span>
+              <span>{{ paisActual.subregion }}</span>
+            </div>
+
+            <!-- Nivel de ingresos -->
+            <div class="dato">
+              <span class="etiqueta">Nivel de ingresos</span>
+              <span>{{ paisActual.nivelIngresos }}</span>
+            </div>
+
+            <!-- Tipo de financiación -->
+            <div class="dato">
+              <span class="etiqueta">Tipo de préstamo</span>
+              <span>{{ paisActual.tipoPrestamo }}</span>
+            </div>
+
+            <!-- Latitud -->
+            <div class="dato">
+              <span class="etiqueta">Latitud</span>
+
+              <span>
+                @if (paisActual.latitud !== null) {
+                  {{ paisActual.latitud }}
+                } @else {
+                  No disponible
+                }
+              </span>
+            </div>
+
+            <!-- Longitud -->
+            <div class="dato">
+              <span class="etiqueta">Longitud</span>
+
+              <span>
+                @if (paisActual.longitud !== null) {
+                  {{ paisActual.longitud }}
+                } @else {
+                  No disponible
+                }
+              </span>
+            </div>
+          </div>
+        </mat-expansion-panel>
+      </mat-card-content>
+    </mat-card>
+  }
+</section>
