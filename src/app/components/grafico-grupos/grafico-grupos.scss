@@ -1,0 +1,12 @@
+/**
+ * Contenedor del gráfico.
+ *
+ * Reservamos espacio para evitar
+ * cambios bruscos de tamaño.
+ */
+.contenedor-grafico {
+  position: relative;
+
+  width: 100%;
+  height: 350px;
+}

@@ -1,3 +1,133 @@
-<h1>Estadísticas</h1>
+<!--
+  Página principal de estadísticas.
+-->
+<section class="estadisticas">
+  <h1>Estadísticas del taller</h1>
 
-<p>Esta sección se completará en el ejercicio 3.</p>
+  <!-- ====================================== -->
+  <!-- ESTADO: CARGANDO                      -->
+  <!-- ====================================== -->
+
+  @if (cargando()) {
+    <div class="estado-carga" role="status">
+      <mat-spinner diameter="48"></mat-spinner>
+
+      <p>Cargando estadísticas...</p>
+    </div>
+
+    <!-- ====================================== -->
+    <!-- ESTADO: ERROR                         -->
+    <!-- ====================================== -->
+  } @else if (error()) {
+    <div class="estado-error" role="alert">
+      <p>{{ error() }}</p>
+
+      <button mat-raised-button type="button" (click)="cargarEstadisticas()">Reintentar</button>
+    </div>
+
+    <!-- ====================================== -->
+    <!-- ESTADO: DATOS DISPONIBLES             -->
+    <!-- ====================================== -->
+  } @else if (resumen(); as datos) {
+    <!-- ==================================== -->
+    <!-- RESUMEN INICIAL                      -->
+    <!-- ==================================== -->
+
+    <!--
+      El resumen aparece inmediatamente
+      después de recuperar el CSV.
+
+      No depende de la carga de los gráficos.
+    -->
+    <div class="resumen-grid">
+      <!-- TOTAL DE ESTUDIANTES -->
+      <mat-card appearance="outlined">
+        <mat-card-content>
+          <h2>Total de estudiantes</h2>
+
+          <p class="valor">
+            {{ datos.totalEstudiantes }}
+          </p>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- APROBADOS -->
+      <mat-card appearance="outlined">
+        <mat-card-content>
+          <h2>Aprobados</h2>
+
+          <p class="valor aprobado">
+            {{ datos.aprobados }}
+          </p>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- SUSPENSOS -->
+      <mat-card appearance="outlined">
+        <mat-card-content>
+          <h2>Suspensos</h2>
+
+          <p class="valor suspenso">
+            {{ datos.suspensos }}
+          </p>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- NOTA MEDIA -->
+      <mat-card appearance="outlined">
+        <mat-card-content>
+          <h2>Nota media</h2>
+
+          @if (datos.notaMedia !== null) {
+            <p class="valor">
+              {{ datos.notaMedia | number: '1.2-2' : 'es' }}
+            </p>
+          } @else {
+            <p class="sin-media">No disponible</p>
+          }
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- ==================================== -->
+    <!-- GRÁFICO DE GRUPOS                    -->
+    <!-- ==================================== -->
+
+    <section class="seccion-grafico">
+      <h2>Distribución por grupo</h2>
+
+      <!--
+        El componente se carga cuando su
+        bloque entra en el viewport.
+
+        El placeholder tiene un único
+        elemento raíz.
+      -->
+      @defer (on viewport) {
+        <app-grafico-grupos [resumen]="datos"> </app-grafico-grupos>
+      } @placeholder {
+        <div class="placeholder-grafico">Desplázate para cargar el gráfico de grupos.</div>
+      }
+    </section>
+
+    <!-- ==================================== -->
+    <!-- GRÁFICO DE RESULTADOS                -->
+    <!-- ==================================== -->
+
+    <section class="seccion-grafico segundo-grafico">
+      <h2>Aprobados y suspensos</h2>
+
+      <!--
+        Segundo bloque independiente.
+
+        Su carga no depende de la activación
+        del primer gráfico.
+      -->
+      @defer (on viewport) {
+        <app-grafico-resultados [resumen]="datos"> </app-grafico-resultados>
+      } @placeholder {
+        <div class="placeholder-grafico">Desplázate para cargar el gráfico de resultados.</div>
+      }
+    </section>
+  }
+</section>
