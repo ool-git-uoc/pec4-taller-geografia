@@ -4,7 +4,7 @@ name: Deploy Angular PWA
 on:
   push:
     branches:
-      - main
+      - master
 
   # Permitir ejecución manual desde GitHub Actions.
   workflow_dispatch:
