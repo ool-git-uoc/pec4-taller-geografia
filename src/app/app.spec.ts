@@ -1,24 +1,62 @@
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { provideRouter } from '@angular/router';
+
 import { App } from './app';
 
+/**
+ * Pruebas del componente principal.
+ *
+ * Comprobamos que se crea correctamente
+ * y que muestra el menú de navegación.
+ */
 describe('App', () => {
+  let fixture: ComponentFixture<App>;
+  let component: App;
+
+  /**
+   * Configuramos el entorno de pruebas.
+   */
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-    })
-      .compileComponents();
+
+      /**
+       * Registramos los servicios del router.
+       */
+      providers: [provideRouter([])],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(App);
+
+    component = fixture.componentInstance;
+
+    fixture.detectChanges();
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+  /**
+   * PRUEBA 1
+   *
+   * Comprobamos que Angular puede crear
+   * el componente principal.
+   */
+  it('debe crear la aplicación', () => {
+    expect(component).toBeTruthy();
   });
 
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, pec4-taller-geografia');
+  /**
+   * PRUEBA 2
+   *
+   * Comprobamos que aparecen las tres
+   * opciones del menú principal.
+   */
+  it('debe mostrar el menú de navegación', () => {
+    const contenido = fixture.nativeElement.textContent;
+
+    expect(contenido).toContain('Catálogo');
+
+    expect(contenido).toContain('Resultados');
+
+    expect(contenido).toContain('Estadísticas');
   });
 });
