@@ -1,11 +1,12 @@
 import { provideHttpClient } from '@angular/common/http';
-import { ApplicationConfig, LOCALE_ID } from '@angular/core';
+import { ApplicationConfig, LOCALE_ID, isDevMode } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 
 import { registerLocaleData } from '@angular/common';
 
 import localeEs from '@angular/common/locales/es';
+import { provideServiceWorker } from '@angular/service-worker';
 
 /**
  * Registramos la configuración regional española.
@@ -41,5 +42,9 @@ export const appConfig: ApplicationConfig = {
       provide: LOCALE_ID,
       useValue: 'es',
     },
+    provideServiceWorker('ngsw-worker.js', {
+      enabled: !isDevMode(),
+      registrationStrategy: 'registerWhenStable:30000',
+    }),
   ],
 };

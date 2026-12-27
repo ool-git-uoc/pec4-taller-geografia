@@ -1,23 +1,61 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
+    <!-- Codificación de caracteres -->
     <meta charset="utf-8" />
-    <title>Pec4TallerGeografia</title>
+    <!-- Título de la aplicación -->
+    <title>PEC4 - Taller de Geografía</title>
+    <!--
+      Ruta base de Angular.
+
+      En desarrollo utilizamos "/".
+
+      Para GitHub Pages configuraremos
+      el base-href durante la compilación.
+    -->
     <base href="/" />
+
+    <!-- Adaptación a dispositivos móviles -->
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      Color principal de la aplicación.
+
+      Debe coincidir con theme_color
+      del manifest.
+    -->
+    <meta name="theme-color" content="#1976d2" />
+    <!-- Icono del navegador -->
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <!--
+      Conexiones anticipadas para las fuentes.
+    -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <!-- Fuente Roboto -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&amp;display=swap"
       rel="stylesheet"
     />
+    <!-- Iconos Material Symbols -->
     <link
       href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined"
       rel="stylesheet"
     />
+    <!--
+      Manifest de la PWA.
+
+      Contiene el nombre, los iconos,
+      los colores y el modo de instalación.
+    -->
+    <link rel="manifest" href="manifest.webmanifest" />
   </head>
   <body>
+    <!-- Componente raíz de Angular -->
     <app-root></app-root>
+    <!--
+      Mensaje mostrado cuando JavaScript
+      está desactivado.
+    -->
+    <noscript>Please enable JavaScript to continue using this application.</noscript>
   </body>
 </html>
